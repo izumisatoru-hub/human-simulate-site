@@ -40,11 +40,9 @@ Both home pages contain the work card at `id="work-ol"`.
 The Japanese description is the author's supplied copy; the English page translates it.
 The English heading uses a romanized title, not a confirmed English release title.
 
-The store and preview pages are currently under review. When real URLs are available:
-
-1. Replace the `release-notice` block in both home pages with the appropriate links.
-2. Use the existing `button button--chip` style, `target="_blank"`, and `rel="noopener noreferrer"`.
-3. Update the status in `feature-ol` and add a dated news item.
+The DLsite preview page and FANZA title page are linked in both work cards.
+If a store URL changes, update the corresponding button in both home pages.
+Keep store links in `work-ol` separate from the circle links in `#links`.
 
 The feature crossfades every 7.5 seconds, with a play/pause button and previous/next
 controls. Hover, keyboard focus, a hidden tab, or scrolling the feature offscreen
