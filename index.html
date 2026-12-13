@@ -19,11 +19,11 @@
   <meta name="twitter:description" content="やさしさや切なさ、人との距離の変化を大切にした物語作品を制作しています。">
   <meta name="twitter:image" content="https://humansim-official.github.io/human-simulate-site/assets/images/ol-title.webp">
   <link rel="canonical" href="https://humansim-official.github.io/human-simulate-site/">
-  <link rel="icon" type="image/png" href="assets/images/favicon.png">
-  <link rel="apple-touch-icon" href="assets/images/favicon.png">
+  <link rel="icon" type="image/png" href="assets/images/icon.png">
+  <link rel="apple-touch-icon" href="assets/images/icon.png">
   <link rel="alternate" hreflang="ja" href="index.html">
   <link rel="alternate" hreflang="en" href="en/index.html">
-  <link rel="stylesheet" href="style.css?v=20261108-3">
+  <link rel="stylesheet" href="style.css?v=20261213-1">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-D9LKPD24TH"></script>
   <script>
@@ -33,7 +33,7 @@
 
     gtag('config', 'G-D9LKPD24TH');
   </script>
-  <script src="script.js?v=20261108-2" defer></script>
+  <script src="script.js?v=20261213-1" defer></script>
 </head>
 <body class="page-home">
   <a class="skip-link" href="#main-content">本文へ移動</a>
@@ -41,11 +41,11 @@
   <header class="site-header" id="top">
     <div class="site-header__shell">
       <a class="brand" href="#top" aria-label="HUMAN SIMULATE ホーム">
-        <img class="brand__logo" src="assets/images/circle-logo.png" alt="HUMAN SIMULATE" width="708" height="258">
+        <img class="brand__logo" src="assets/images/brand.webp" alt="HUMAN SIMULATE" width="520" height="189">
       </a>
 
       <div class="site-header__utility">
-        <div class="lang-switch" aria-label="言語切替">
+        <div class="lang-switch" role="group" aria-label="言語切替">
           <a class="lang-switch__link" href="index.html" aria-current="page">JP</a>
           <span class="lang-switch__divider" aria-hidden="true">|</span>
           <a class="lang-switch__link" href="en/index.html" hreflang="en">EN</a>
@@ -66,7 +66,7 @@
 
         <nav class="site-nav" id="primary-navigation" aria-label="主要ナビゲーション" data-nav>
           <a class="site-nav__link" href="#news">お知らせ</a>
-          <a class="site-nav__link" href="#works">作品</a>
+          <a class="site-nav__link" href="#works">作品一覧</a>
           <a class="site-nav__link" href="#about">サークル紹介</a>
           <a class="site-nav__link" href="#links">リンク</a>
           <a class="site-nav__link" href="#guidelines">配信ガイドライン</a>
@@ -83,9 +83,7 @@
         <div class="showcase__color-image" data-atmosphere></div>
       </div>
       <div class="section__shell">
-        <div class="showcase__intro">
-          <h1>HUMAN SIMULATE <span>公式サイト</span></h1>
-        </div>
+        <h1 class="sr-only">HUMAN SIMULATE <span>公式サイト</span></h1>
 
         <div class="showcase__stage">
           <article class="showcase__slide" id="feature-ol" data-slide aria-labelledby="feature-title-ol">
@@ -94,7 +92,7 @@
             </a>
             <div class="showcase__caption">
               <div>
-                <p class="eyebrow">新作紹介 · ストアページ公開</p>
+                <p class="eyebrow">新作 · ストアページ公開</p>
                 <h2 id="feature-title-ol">隣のOLさん</h2>
               </div>
               <a class="button button--primary" href="#work-ol" tabindex="0">作品紹介を見る<span aria-hidden="true">→</span></a>
@@ -106,7 +104,7 @@
             </a>
             <div class="showcase__caption">
               <div>
-                <p class="eyebrow">シリーズ3作品目</p>
+                <p class="eyebrow">シリーズ3作目</p>
                 <h2 id="feature-title-touka">たまご娘と一緒！ 透花の育成日記</h2>
               </div>
               <a class="button button--primary" href="#work-touka" tabindex="-1">作品紹介を見る<span aria-hidden="true">→</span></a>
@@ -138,29 +136,29 @@
           </article>
         </div>
 
-        <div class="showcase__selectors" aria-label="表示する作品を選ぶ" hidden>
+        <div class="showcase__selectors" role="group" aria-label="表示する作品を選ぶ" hidden>
           <button class="showcase__selector" type="button" data-slide-select="0" aria-pressed="true" aria-controls="feature-ol">
-            <img src="assets/images/ol-title-thumb.webp" alt="" width="320" height="180" loading="lazy">
+            <img src="assets/images/ol-title-thumb.webp" alt="" width="480" height="270" loading="lazy">
             <span><small>新作</small>隣のOLさん</span>
           </button>
           <button class="showcase__selector" type="button" data-slide-select="1" aria-pressed="false" aria-controls="feature-touka">
-            <img src="assets/images/feature-touka.webp" alt="" width="320" height="180" loading="lazy">
-            <span><small>シリーズ3作品目</small>たまご娘と一緒！ 透花の育成日記</span>
+            <img src="assets/images/feature-touka.webp" alt="" width="1280" height="720" loading="lazy">
+            <span><small>シリーズ3作目</small>たまご娘と一緒！ 透花の育成日記</span>
           </button>
           <button class="showcase__selector" type="button" data-slide-select="2" aria-pressed="false" aria-controls="feature-story">
-            <img src="assets/images/feature-story.webp" alt="" width="320" height="180" loading="lazy">
+            <img src="assets/images/feature-story.webp" alt="" width="1600" height="517" loading="lazy">
             <span><small>シリーズ2作目</small>たまご娘育成物語</span>
           </button>
           <button class="showcase__selector" type="button" data-slide-select="3" aria-pressed="false" aria-controls="feature-diary">
-            <img src="assets/images/feature-diary.webp" alt="" width="320" height="180" loading="lazy">
+            <img src="assets/images/feature-diary.webp" alt="" width="1600" height="517" loading="lazy">
             <span><small>シリーズ初作</small>たまご娘育成日記</span>
           </button>
         </div>
-        <div class="showcase__toolbar">
+        <div class="showcase__toolbar" data-slide-controls hidden>
           <p class="showcase__position" aria-live="polite" aria-atomic="true"><span data-slide-number>01</span> / 04</p>
-          <div class="showcase__controls" data-slide-controls hidden>
+          <div class="showcase__controls">
             <button class="showcase__arrow" type="button" data-slide-step="-1" aria-label="前の作品"><span aria-hidden="true">←</span></button>
-            <button class="showcase__autoplay" type="button" data-autoplay aria-pressed="false" aria-label="作品の自動切替"><span class="showcase__play-icon" aria-hidden="true"></span>自動切替</button>
+            <button class="showcase__autoplay" type="button" data-autoplay aria-pressed="false" aria-label="作品の自動切替"><span class="showcase__play-icon" aria-hidden="true"></span></button>
             <button class="showcase__arrow" type="button" data-slide-step="1" aria-label="次の作品"><span aria-hidden="true">→</span></button>
           </div>
         </div>
@@ -170,7 +168,6 @@
     <section class="news section" id="news" aria-labelledby="news-heading">
       <div class="section__shell news__layout">
         <div class="section__head">
-          <p class="eyebrow">サークルからのお知らせ</p>
           <h2 class="section__title" id="news-heading">お知らせ</h2>
         </div>
         <div class="news__list">
@@ -188,7 +185,6 @@
     <section class="section" id="works">
       <div class="section__shell">
         <div class="section__head">
-          <p class="eyebrow">作品</p>
           <h2 class="section__title">作品一覧</h2>
         </div>
 
@@ -212,14 +208,13 @@
                   <figcaption class="media-thumb__label">会話シーン</figcaption>
                 </figure>
               </div>
-              <p class="work-card__image-note">画像はゲーム画面です。</p>
             </div>
             <div class="work-card__body">
               <div class="work-card__intro">
                 <p class="eyebrow">新作紹介</p>
                 <h3 class="work-card__title">
                   <span class="work-card__title-main">隣のOLさん</span>
-                  <span class="work-card__title-sub">彩音と過ごす、純愛同棲シミュレーション。</span>
+                  <span class="work-card__title-sub" lang="en">The Office Lady Next Door</span>
                 </h3>
                 <p class="work-card__text">隣に住むOL・彩音と、距離を縮めていく純愛同棲シミュレーション。日々の会話や選択を重ねると、彩音の表情や反応も変わっていきます。彼女の声を聞きながら、ふたりの関係が深まる日常をお楽しみください。</p>
               </div>
@@ -239,10 +234,10 @@
             <div class="work-card__gallery">
               <figure class="media-frame media-frame--wide">
                 <img
-                  src="assets/images/tamagomusumetoisyo1.png"
+                  src="assets/images/feature-touka.webp"
                   alt="たまご娘と一緒！ 透花の育成日記のメインビジュアル"
-                  width="1920"
-                  height="1080"
+                  width="1280"
+                  height="720"
                   loading="lazy"
                 >
               </figure>
@@ -251,10 +246,10 @@
                 <div class="media-thumb">
                   <figure class="media-frame media-frame--thumb">
                     <img
-                      src="assets/images/tamagomusumetoisyo1.png"
+                      src="assets/images/feature-touka.webp"
                       alt="たまご娘と一緒！ 透花の育成日記のゲーム画面"
-                      width="1920"
-                      height="1080"
+                      width="1280"
+                      height="720"
                       loading="lazy"
                     >
                   </figure>
@@ -264,10 +259,10 @@
                 <div class="media-thumb">
                   <figure class="media-frame media-frame--thumb">
                     <img
-                      src="assets/images/tamagomusumetoisyo2.png"
+                      src="assets/images/touka-event.webp"
                       alt="たまご娘と一緒！ 透花の育成日記のイベントシーン"
-                      width="1280"
-                      height="720"
+                      width="1080"
+                      height="608"
                       loading="lazy"
                     >
                   </figure>
@@ -278,10 +273,10 @@
 
             <div class="work-card__body">
               <div class="work-card__intro">
-                <p class="eyebrow">シリーズ3作品目</p>
+                <p class="eyebrow">シリーズ3作目</p>
                 <h3 class="work-card__title">
                   <span class="work-card__title-main">たまご娘と一緒！ 透花の育成日記</span>
-                  <span class="work-card__title-sub">Together with an Egg Girl! Touka's Raising Diary</span>
+                  <span class="work-card__title-sub" lang="en">Together with an Egg Girl! Touka's Raising Diary</span>
                 </h3>
                 <p class="work-card__text">ある日届いた不思議な卵から生まれた少女「透花」と、会話やお世話を重ねながら少しずつ距離を縮めていく短編育成ADVです。人見知りで甘え下手な透花の表情や反応が、日々のふれあいによって少しずつ変化していきます。</p>
               </div>
@@ -302,10 +297,10 @@
             <div class="work-card__gallery">
               <figure class="media-frame media-frame--wide">
                 <img
-                  src="assets/images/banner-egg-girls-story.png"
+                  src="assets/images/feature-story.webp"
                   alt="たまご娘育成物語 / My Egg Girls: A Gentle Story の作品バナー"
-                  width="3840"
-                  height="1240"
+                  width="1600"
+                  height="517"
                   loading="lazy"
                 >
               </figure>
@@ -327,10 +322,10 @@
                 <div class="media-thumb">
                   <figure class="media-frame media-frame--thumb">
                     <img
-                      src="assets/images/work-story-sub.jpg"
+                      src="assets/images/story-event.webp"
                       alt="たまご娘育成物語のイベントシーン"
-                      width="560"
-                      height="420"
+                      width="1060"
+                      height="596"
                       loading="lazy"
                     >
                   </figure>
@@ -344,7 +339,7 @@
                 <p class="eyebrow">シリーズ2作目</p>
                 <h3 class="work-card__title">
                   <span class="work-card__title-main">たまご娘育成物語</span>
-                  <span class="work-card__title-sub">My Egg Girls: A Gentle Story</span>
+                  <span class="work-card__title-sub" lang="en">My Egg Girls: A Gentle Story</span>
                 </h3>
                 <p class="work-card__text">ふたりの“たまご娘”と過ごす100日間の同居生活。4つの感情が会話や距離、イベント、結末を少しずつ変えていく、やさしく切ない育成恋愛ADVです。</p>
               </div>
@@ -375,10 +370,10 @@
             <div class="work-card__gallery">
               <figure class="media-frame media-frame--wide">
                 <img
-                  src="assets/images/banner-egg-diary.png"
+                  src="assets/images/feature-diary.webp"
                   alt="たまご娘育成日記 / My Cute Egg Diary の作品バナー"
-                  width="3840"
-                  height="1240"
+                  width="1600"
+                  height="517"
                   loading="lazy"
                 >
               </figure>
@@ -387,10 +382,10 @@
                 <div class="media-thumb">
                   <figure class="media-frame media-frame--thumb">
                     <img
-                      src="assets/images/work-diary-main.png"
+                      src="assets/images/diary-play.webp"
                       alt="たまご娘育成日記のゲーム画面"
-                      width="1110"
-                      height="624"
+                      width="1050"
+                      height="590"
                       loading="lazy"
                     >
                   </figure>
@@ -400,10 +395,10 @@
                 <div class="media-thumb">
                   <figure class="media-frame media-frame--thumb">
                     <img
-                      src="assets/images/work-diary-sub.png"
+                      src="assets/images/diary-event.webp"
                       alt="たまご娘育成日記のイベントシーン"
-                      width="1110"
-                      height="624"
+                      width="1050"
+                      height="590"
                       loading="lazy"
                     >
                   </figure>
@@ -417,7 +412,7 @@
                 <p class="eyebrow">シリーズ初作</p>
                 <h3 class="work-card__title">
                   <span class="work-card__title-main">たまご娘育成日記</span>
-                  <span class="work-card__title-sub">My Cute Egg Diary</span>
+                  <span class="work-card__title-sub" lang="en">My Cute Egg Diary</span>
                 </h3>
                 <p class="work-card__text">“たまご娘”との出会いから始まる、やさしく不思議な日々。ふれあいと会話を重ねながら距離を縮めていく、シリーズの原点となる育成ADVです。</p>
               </div>
@@ -448,7 +443,6 @@
     <section class="section" id="about">
       <div class="section__shell">
         <div class="section__head">
-          <p class="eyebrow">サークル紹介</p>
           <h2 class="section__title">サークル紹介</h2>
         </div>
 
@@ -474,9 +468,7 @@
     <section class="section" id="links">
       <div class="section__shell">
         <div class="section__head">
-          <p class="eyebrow">リンク</p>
           <h2 class="section__title">外部リンク</h2>
-          <p class="section__lead">ストア、SNS、動画、連絡先をカテゴリごとに整理しています。作品別リンクは作品セクションからも確認できます。</p>
         </div>
 
         <div class="link-grid">
@@ -555,7 +547,6 @@
     <section class="section" id="guidelines">
       <div class="section__shell">
         <div class="section__head">
-          <p class="eyebrow">配信ガイドライン</p>
           <h2 class="section__title">配信ガイドライン</h2>
           <p class="section__lead">実況・配信・感想付き動画の投稿を歓迎しています。詳細は以下のガイドラインをご確認ください。</p>
         </div>
@@ -605,9 +596,8 @@
     <div class="site-footer__shell">
       <div class="site-footer__brand">
         <a class="brand brand--footer" href="#top" aria-label="HUMAN SIMULATE ホーム">
-          <img class="brand__logo brand__logo--footer" src="assets/images/circle-logo.png" alt="HUMAN SIMULATE" width="708" height="258" loading="lazy">
+          <img class="brand__logo brand__logo--footer" src="assets/images/brand.webp" alt="HUMAN SIMULATE" width="520" height="189" loading="lazy">
         </a>
-        <p class="site-footer__text">作品情報、各種リンク、配信ガイドラインをまとめた公式ハブです。</p>
       </div>
 
       <nav class="site-footer__nav" aria-label="フッターナビゲーション">

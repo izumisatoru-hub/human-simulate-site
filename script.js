@@ -65,28 +65,27 @@ if (showcase) {
   let activeIndex = 0;
   let backgroundIndex = 0;
   let autoplayEnabled = !motionPreference.matches;
-  let pointerInside = false;
-  let focusInside = false;
+  let hoverPaused = false;
+  let focusPaused = false;
   let inView = true;
   let timer;
-  let animations = [];
-  let transitionId = 0;
+  let fade;
 
   showcase.style.setProperty("--slide-duration", `${duration}ms`);
   showcase.querySelector(".showcase__selectors").hidden = false;
   showcase.querySelector("[data-slide-controls]").hidden = false;
-  slides.forEach((slide) => {
-    const visual = slide.querySelector(".showcase__visual");
-    visual.style.setProperty("--feature-art", `url("${visual.querySelector("img").src}")`);
-  });
+  backgrounds[0].style.backgroundImage = `url("${slides[0].querySelector("img").src}")`;
 
   const settleSlides = () => {
-    transitionId += 1;
-    animations.forEach((animation) => animation.cancel());
-    animations = [];
+    if (fade) {
+      fade.onfinish = null;
+      fade.cancel();
+      fade = null;
+    }
     slides.forEach((slide, slideIndex) => {
       const active = slideIndex === activeIndex;
-      slide.hidden = !active;
+      // Keep the inactive captions in layout, but out of focus and the accessibility tree.
+      slide.hidden = false;
       slide.inert = !active;
       slide.setAttribute("aria-hidden", String(!active));
       slide.classList.remove("is-leaving");
@@ -102,7 +101,6 @@ if (showcase) {
     const previous = slides[activeIndex];
     activeIndex = index;
     settleSlides();
-    const current = slides[index];
     const image = slides[index].querySelector("img");
     image.loading = "eager";
     backgroundIndex = (backgroundIndex + 1) % backgrounds.length;
@@ -112,32 +110,33 @@ if (showcase) {
     });
     counter.textContent = String(index + 1).padStart(2, "0");
 
-    if (!motionPreference.matches && typeof current.animate === "function") {
-      previous.hidden = false;
+    // Keep the incoming slide opaque underneath; two fading layers expose the stage.
+    if (!motionPreference.matches && typeof previous.animate === "function") {
       previous.classList.add("is-leaving");
-      const id = transitionId;
       const leaving = previous.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 500, easing: "ease-out", fill: "forwards" });
-      const entering = current.animate([{ opacity: 0, transform: "translateY(6px)" }, { opacity: 1, transform: "translateY(0)" }], { duration: 650, easing: "ease-out" });
-      animations = [leaving, entering];
+      fade = leaving;
       leaving.onfinish = () => {
-        if (id !== transitionId) return;
-        previous.hidden = true;
+        if (fade !== leaving) return;
         previous.classList.remove("is-leaving");
         leaving.cancel();
+        fade = null;
       };
     }
   };
 
   // Pause while a visitor is interacting, or while the feature is out of view.
   const syncPlayback = () => {
-    window.clearTimeout(timer);
-    const playing = autoplayEnabled && !motionPreference.matches && !pointerInside && !focusInside && !document.hidden && inView;
+    const playing = autoplayEnabled && !motionPreference.matches && !hoverPaused && !focusPaused && !document.hidden && inView;
     showcase.dataset.playing = String(playing);
     autoplayButton.setAttribute("aria-pressed", String(autoplayEnabled));
     autoplayButton.hidden = motionPreference.matches;
     liveRegion.setAttribute("aria-live", playing ? "off" : "polite");
-    if (playing) {
+    if (!playing) {
+      window.clearTimeout(timer);
+      timer = undefined;
+    } else if (timer === undefined) {
       timer = window.setTimeout(() => {
+        timer = undefined;
         selectSlide((activeIndex + 1) % slides.length);
         syncPlayback();
       }, duration);
@@ -172,23 +171,27 @@ if (showcase) {
   });
   autoplayButton.addEventListener("click", () => {
     autoplayEnabled = !autoplayEnabled;
+    // An explicit start overrides this interaction, not future entries or focus changes.
+    if (autoplayEnabled) hoverPaused = focusPaused = false;
     syncPlayback();
   });
   showcase.addEventListener("pointerenter", (event) => {
     if (event.pointerType !== "mouse") return;
-    pointerInside = true;
+    hoverPaused = true;
     syncPlayback();
   });
-  showcase.addEventListener("pointerleave", () => {
-    pointerInside = false;
+  showcase.addEventListener("pointerleave", (event) => {
+    if (event.pointerType !== "mouse") return;
+    hoverPaused = false;
     syncPlayback();
   });
   showcase.addEventListener("focusin", () => {
-    focusInside = true;
+    focusPaused = true;
     syncPlayback();
   });
   showcase.addEventListener("focusout", (event) => {
-    focusInside = showcase.contains(event.relatedTarget);
+    if (showcase.contains(event.relatedTarget)) return;
+    focusPaused = false;
     syncPlayback();
   });
   document.addEventListener("visibilitychange", syncPlayback);
@@ -207,6 +210,77 @@ if (showcase) {
   motionPreference.addEventListener("change", updateMotion);
   settleSlides();
   syncPlayback();
+}
+
+const galleries = document.querySelectorAll(".work-card__gallery");
+if (galleries.length && typeof HTMLDialogElement !== "undefined" && HTMLDialogElement.prototype.showModal) {
+  const english = document.documentElement.lang.toLowerCase().startsWith("en");
+  const dialog = document.createElement("dialog");
+  dialog.className = "gallery-dialog";
+  dialog.setAttribute("aria-label", english ? "Image viewer" : "画像の拡大表示");
+  const control = (name, symbol, label) => {
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = `gallery-dialog__${name}`;
+    button.textContent = symbol;
+    button.setAttribute("aria-label", label);
+    return button;
+  };
+  const close = control("close", "×", english ? "Close" : "閉じる");
+  close.autofocus = true;
+  const image = document.createElement("img");
+  image.className = "gallery-dialog__image";
+  const caption = document.createElement("p");
+  caption.className = "gallery-dialog__caption";
+  caption.setAttribute("aria-live", "polite");
+  const prev = control("prev", "‹", english ? "Previous image" : "前の画像");
+  const next = control("next", "›", english ? "Next image" : "次の画像");
+  dialog.append(close, image, caption, prev, next);
+  document.body.append(dialog);
+
+  let group;
+  let index;
+  let opener;
+  const showImage = (position) => {
+    index = (position + group.length) % group.length;
+    const source = group[index];
+    image.alt = source.alt;
+    image.src = source.currentSrc || source.src;
+    const label = source.closest(".media-thumb")?.querySelector(".media-thumb__label");
+    caption.textContent = `${index + 1} / ${group.length}　${label?.textContent.trim() || source.alt}`;
+  };
+  galleries.forEach((gallery) => {
+    const images = [...gallery.querySelectorAll(".media-frame img")];
+    images.forEach((source, position) => {
+      const button = document.createElement("button");
+      button.type = "button";
+      button.className = "gallery-open";
+      button.setAttribute("aria-haspopup", "dialog");
+      button.setAttribute("aria-label", english ? `Enlarge: ${source.alt}` : `拡大：${source.alt}`);
+      source.replaceWith(button);
+      button.append(source);
+      button.addEventListener("click", () => {
+        opener = button;
+        group = images;
+        showImage(position);
+        dialog.showModal();
+      });
+    });
+  });
+  prev.addEventListener("click", () => showImage(index - 1));
+  next.addEventListener("click", () => showImage(index + 1));
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("keydown", (event) => {
+    if (event.key !== "ArrowLeft" && event.key !== "ArrowRight") return;
+    event.preventDefault();
+    showImage(index + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => {
+    if (!dialog.open) opener?.focus({ preventScroll: true });
+  });
 }
 
 // Only below-the-fold elements are hidden, and only after an observer is ready.
